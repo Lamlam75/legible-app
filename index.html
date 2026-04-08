@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legible — Finally understand what you're agreeing to</title>
+<meta name="description" content="Legible reads privacy policies, terms of service and contracts for you. 5 plain-English bullet points. Free forever for individuals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #fafafa;
+    --ink: #111;
+    --accent: #0052cc;
+    --red: #de350b;
+    --green: #00875a;
+    --orange: #ff8b00;
+    --surface: #f4f5f7;
+    --border: #e4e6ea;
+    --muted: #6b778c;
+    --paper: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.85rem 2.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-weight: 700; font-size: 1.05rem;
+    color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
+  }
+  .logo-badge {
+    background: var(--accent); color: white;
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+  }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; color: var(--muted); text-decoration: none;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { display: flex; gap: 0.75rem; }
+  .btn-n {
+    font-size: 0.8rem; font-weight: 600; padding: 0.5rem 1.1rem;
+    border-radius: 4px; text-decoration: none; transition: all 0.15s;
+    cursor: pointer; border: none; font-family: inherit;
+  }
+  .btn-ghost-n { background: var(--surface); color: var(--muted); }
+  .btn-ghost-n:hover { background: var(--border); color: var(--ink); }
+  .btn-blue { background: var(--accent); color: white; }
+  .btn-blue:hover { background: #0043a8; }
+
+  /* HERO */
+  .hero {
+    padding: 6rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    min-height: 80vh;
+  }
+  .hero-left {}
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(0,82,204,0.08);
+    border: 1px solid rgba(0,82,204,0.2);
+    color: var(--accent);
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.3rem 0.85rem; border-radius: 3px;
+    margin-bottom: 1.75rem; letter-spacing: 0.03em;
+  }
+  .hero-h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+  }
+  .hero-h1 .italic { font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    line-height: 1.7; margin-bottom: 2.5rem; max-width: 440px;
+  }
+  .hero-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn-chrome {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--ink); color: white;
+    padding: 0.85rem 1.75rem; border-radius: 5px;
+    font-size: 0.88rem; font-weight: 600; text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-chrome:hover { background: #333; }
+  .chrome-icon { font-size: 1rem; }
+  .btn-demo {
+    font-size: 0.85rem; color: var(--accent);
+    text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid rgba(0,82,204,0.3);
+    padding-bottom: 1px; transition: border-color 0.2s;
+  }
+  .btn-demo:hover { border-color: var(--accent); }
+  .hero-trust {
+    display: flex; gap: 1.5rem; align-items: center;
+    font-size: 0.78rem; color: var(--muted);
+  }
+  .trust-item { display: flex; align-items: center; gap: 0.35rem; }
+  .trust-icon { color: var(--green); }
+
+  /* EXTENSION MOCKUP */
+  .extension-mockup {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  .ext-header {
+    background: var(--surface);
+    padding: 0.85rem 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .ext-logo { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+  .ext-label { font-size: 0.65rem; color: var(--muted); margin-left: auto; }
+  .ext-site {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,0,0,0.01);
+  }
+  .site-icon { font-size: 0.8rem; }
+  .ext-content { padding: 1.25rem; }
+  .ext-title {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 1rem;
+  }
+  .summary-item {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.82rem; line-height: 1.5;
+  }
+  .summary-item:last-child { border-bottom: none; }
+  .summary-icon {
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    margin-top: 0.1rem; width: 18px; text-align: center;
+  }
+  .icon-warn { color: var(--orange); }
+  .icon-ok { color: var(--green); }
+  .icon-bad { color: var(--red); }
+  .summary-text { color: var(--ink); }
+  .summary-text strong { font-weight: 600; }
+  .ext-footer {
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface);
+  }
+  .ext-rating { font-size: 0.7rem; color: var(--muted); }
+  .ext-full { font-size: 0.72rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+
+  /* HOW IT WORKS */
+  .how-section {
+    padding: 6rem 2.5rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .how-inner { max-width: 1000px; margin: 0 auto; }
+  .how-header { text-align: center; margin-bottom: 4rem; }
+  .how-header h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .how-header p { font-size: 0.95rem; color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .step {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+  .step-n {
+    background: var(--accent);
+    color: white;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+  .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* EXAMPLES */
+  .examples {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .examples-header { margin-bottom: 3rem; }
+  .examples-header h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .examples-header p { font-size: 0.95rem; color: var(--muted); }
+  .examples-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .example-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .example-top {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .example-logo {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+  .example-name { font-size: 0.85rem; font-weight: 600; }
+  .example-type { font-size: 0.68rem; color: var(--muted); }
+  .example-items { padding: 0.75rem 1.25rem; }
+  .ex-item {
+    display: flex; gap: 0.6rem;
+    padding: 0.45rem 0;
+    font-size: 0.78rem; color: var(--muted);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    align-items: flex-start;
+  }
+  .ex-item:last-child { border-bottom: none; }
+  .ex-dot { flex-shrink: 0; margin-top: 0.35rem; width: 6px; height: 6px; border-radius: 50%; }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 6rem 2.5rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .reviews-inner { max-width: 1100px; margin: 0 auto; }
+  .reviews-header { text-align: center; margin-bottom: 3rem; }
+  .reviews-header h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem; font-weight: 400; margin-bottom: 0.25rem;
+  }
+  .review-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .reviews-meta { font-size: 0.78rem; color: var(--muted); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .review-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .review-stars-sm { color: #f59e0b; font-size: 0.75rem; margin-bottom: 0.75rem; }
+  .review-text { font-size: 0.88rem; line-height: 1.65; color: var(--ink); margin-bottom: 1rem; }
+  .review-author { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+
+  /* PRICING */
+  .pricing {
+    padding: 6rem 2.5rem;
+    max-width: 800px; margin: 0 auto; text-align: center;
+  }
+  .pricing h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem; font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .pricing > p { font-size: 0.95rem; color: var(--muted); margin-bottom: 3rem; }
+  .pricing-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; text-align: left; }
+  .pc {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    background: var(--paper);
+  }
+  .pc.feat { border-color: var(--accent); border-width: 2px; }
+  .pc-name { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+  .pc-price { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.2rem; }
+  .pc-period { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .pc-feats { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.75rem; }
+  .pc-feats li { font-size: 0.85rem; color: var(--ink); display: flex; gap: 0.5rem; align-items: flex-start; }
+  .pc-feats li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .pc-feats li.dim::before { content: '–'; color: var(--border); }
+  .pc-feats li.dim { opacity: 0.5; }
+  .pc-btn {
+    display: block; width: 100%; padding: 0.75rem;
+    text-align: center; border-radius: 4px;
+    font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; transition: all 0.15s; cursor: pointer;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    background: white; color: var(--muted);
+  }
+  .pc-btn:hover { background: var(--surface); }
+  .pc-btn.p { background: var(--accent); color: white; border-color: var(--accent); }
+  .pc-btn.p:hover { background: #0043a8; }
+
+  /* OPEN SOURCE */
+  .opensource {
+    padding: 4rem 2.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    background: #111;
+    color: white;
+  }
+  .opensource h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem; font-weight: 400; margin-bottom: 0.75rem;
+    font-style: italic;
+  }
+  .opensource p { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+  .github-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white; padding: 0.7rem 1.5rem;
+    border-radius: 6px; font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .github-btn:hover { background: rgba(255,255,255,0.08); }
+  .stars { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 0.75rem; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; color: var(--muted);
+    max-width: 100%;
+  }
+
+  .fade-in { opacity: 0; transform: translateY(15px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0.75rem 1rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1rem 3rem; min-height: auto; }
+    .how-section, .examples, .reviews, .pricing { padding: 4rem 1rem; }
+    .steps, .examples-grid, .reviews-grid, .pricing-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.4rem; padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-badge">L</div>
+    Legible
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#examples">Examples</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#">Open source</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#" class="btn-n btn-ghost-n">Sign in</a>
+    <a href="#" class="btn-n btn-blue">Add to Chrome</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">✦ 12,000 active users · Free forever</div>
+    <h1 class="hero-h1">Finally understand<br>what you're <span class="italic">agreeing to.</span></h1>
+    <p class="hero-sub">Legible reads privacy policies, terms of service and contracts for you. 5 plain-English bullet points. Takes 3 seconds, not 3 hours.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-chrome"><span class="chrome-icon">⬡</span> Add to Chrome — free</a>
+      <a href="#examples" class="btn-demo">See it in action →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">✓</span> No account needed</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> Free forever</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> Open source</div>
+    </div>
+  </div>
+
+  <div class="extension-mockup">
+    <div class="ext-header">
+      <div class="logo-badge" style="width:20px;height:20px;font-size:0.65rem;border-radius:4px;">L</div>
+      <span class="ext-logo">Legible</span>
+      <span class="ext-label">Summarising privacy policy...</span>
+    </div>
+    <div class="ext-site">
+      <span class="site-icon">🔒</span> privacy.google.com/policy
+    </div>
+    <div class="ext-content">
+      <div class="ext-title">Summary — 5 things you should know</div>
+      <div class="summary-item">
+        <span class="summary-icon icon-bad">✗</span>
+        <span class="summary-text"><strong>Your data is shared</strong> with advertisers and third-party partners for personalised ads.</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon icon-warn">!</span>
+        <span class="summary-text"><strong>Location tracking</strong> is enabled by default, even when the app is closed.</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon icon-ok">✓</span>
+        <span class="summary-text"><strong>You can request deletion</strong> of your data at any time via account settings.</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon icon-warn">!</span>
+        <span class="summary-text"><strong>Policy can change</strong> without prior notice. You're responsible for checking updates.</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon icon-ok">✓</span>
+        <span class="summary-text"><strong>No data is sold</strong> to unaffiliated third parties without explicit consent.</span>
+      </div>
+    </div>
+    <div class="ext-footer">
+      <span class="ext-rating">★★★★★ 4.9 · 2,100 reviews</span>
+      <a href="#" class="ext-full">Full analysis →</a>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="how-header">
+      <h2>Three seconds to understand any policy.</h2>
+      <p>No copy-pasting. No switching tabs. Legible works where you are.</p>
+    </div>
+    <div class="steps fade-in">
+      <div class="step">
+        <div class="step-n">1</div>
+        <h3>Visit any page with legal text</h3>
+        <p>Privacy policies, terms of service, cookie notices, subscription agreements — any dense legal text triggers Legible automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <h3>Click the Legible icon</h3>
+        <p>The extension icon appears in your toolbar. Click it and Legible reads the full document — usually in under 3 seconds.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <h3>Read 5 bullet points</h3>
+        <p>Green means good. Orange means watch out. Red means this matters. No legalese. No ambiguity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="examples" id="examples">
+  <div class="examples-header">
+    <h2>Works on any policy, anywhere.</h2>
+    <p>From your SaaS subscription to your bank's terms. Legible handles all of it.</p>
+  </div>
+  <div class="examples-grid fade-in">
+    <div class="example-card">
+      <div class="example-top">
+        <div class="example-logo" style="background:#1877f2;">f</div>
+        <div>
+          <div class="example-name">Meta Privacy Policy</div>
+          <div class="example-type">Terms of Service · 47 pages</div>
+        </div>
+      </div>
+      <div class="example-items">
+        <div class="ex-item"><div class="ex-dot" style="background:var(--red)"></div>Facial recognition data collected and stored</div>
+        <div class="ex-item"><div class="ex-dot" style="background:var(--orange)"></div>Ad targeting uses off-platform activity</div>
+        <div class="ex-item"><div class="ex-dot" style="background:var(--green)"></div>Data deletion possible via account settings</div>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-top">
+        <div class="example-logo" style="background:#000;">S</div>
+        <div>
+          <div class="example-name">Spotify Terms</div>
+          <div class="example-type">Subscription Terms · 22 pages</div>
+        </div>
+      </div>
+      <div class="example-items">
+        <div class="ex-item"><div class="ex-dot" style="background:var(--orange)"></div>Auto-renews unless cancelled 24h before date</div>
+        <div class="ex-item"><div class="ex-dot" style="background:var(--green)"></div>No ads on paid plans, ever</div>
+        <div class="ex-item"><div class="ex-dot" style="background:var(--orange)"></div>Downloaded songs lost if subscription lapses</div>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-top">
+        <div class="example-logo" style="background:#7c3aed;">N</div>
+        <div>
+          <div class="example-name">NDA Template</div>
+          <div class="example-type">Legal contract · 8 pages</div>
+        </div>
+      </div>
+      <div class="example-items">
+        <div class="ex-item"><div class="ex-dot" style="background:var(--red)"></div>Non-compete clause extends 3 years post-contract</div>
+        <div class="ex-item"><div class="ex-dot" style="background:var(--green)"></div>You retain IP of all pre-existing work</div>
+        <div class="ex-item"><div class="ex-dot" style="background:var(--orange)"></div>Jurisdiction is Delaware, USA regardless of location</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div class="review-stars">★★★★★</div>
+      <h2>Loved by 12,000 users</h2>
+      <p class="reviews-meta">4.9 average · 2,100 Chrome Web Store reviews</p>
+    </div>
+    <div class="reviews-grid fade-in">
+      <div class="review-card">
+        <div class="review-stars-sm">★★★★★</div>
+        <p class="review-text">"I almost signed an NDA with a 5-year non-compete hidden in paragraph 14. Legible caught it in 3 seconds. This extension has saved me thousands."</p>
+        <div class="review-author">@marcuswrites · Freelance consultant</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars-sm">★★★★★</div>
+        <p class="review-text">"I never read terms. Now I never have to. Legible just tells me what I need to know. It's the extension I've recommended most in the last year."</p>
+        <div class="review-author">@lauradev · Software engineer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars-sm">★★★★★</div>
+        <p class="review-text">"Finally found the auto-renew clause in my cloud storage plan I'd been unknowingly paying for. Cancelled it. First month paid for itself."</p>
+        <div class="review-author">@nomadpablo · Remote founder</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Free for individuals. Always.</h2>
+  <p>Pro is for teams and power users who need more.</p>
+  <div class="pricing-row fade-in">
+    <div class="pc">
+      <div class="pc-name">Free</div>
+      <div class="pc-price">€0</div>
+      <div class="pc-period">forever, for individuals</div>
+      <ul class="pc-feats">
+        <li>Unlimited summaries</li>
+        <li>Privacy policy analysis</li>
+        <li>Terms of service analysis</li>
+        <li>5-point plain-English summary</li>
+        <li class="dim">Full clause-by-clause analysis</li>
+        <li class="dim">Team sharing & comments</li>
+      </ul>
+      <button class="pc-btn">Add to Chrome — free</button>
+    </div>
+    <div class="pc feat">
+      <div class="pc-name">Pro</div>
+      <div class="pc-price">€6</div>
+      <div class="pc-period">per month per user · cancel anytime</div>
+      <ul class="pc-feats">
+        <li>Everything in Free</li>
+        <li>Full clause-by-clause analysis</li>
+        <li>Risk scoring (1-10)</li>
+        <li>Team sharing & comments</li>
+        <li>Contract comparison</li>
+        <li>Priority processing</li>
+      </ul>
+      <a href="#" class="pc-btn p">Start Pro — 14 days free</a>
+    </div>
+  </div>
+</section>
+
+<section class="opensource">
+  <h2>Open source and proud of it.</h2>
+  <p>The core analysis engine is open source. Audit it, fork it, contribute to it.</p>
+  <a href="#" class="github-btn">★ legible-app / legible on GitHub</a>
+  <p class="stars">486 stars · MIT license · Last updated 3 days ago</p>
+</section>
+
+<footer>
+  <span>© 2025 Legible · legible-app.github.io</span>
+  <span>hello@legible.app · Chrome Web Store · Privacy</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
